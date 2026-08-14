@@ -1,0 +1,6 @@
+{
+  "name": "VAYRA Sunscreen Thailand",
+  "description": "เว็บไซต์ทางการ VAYRA Thailand นวัตกรรมกันแดดเซรั่มสูตรเพื่อคนไทย SPF50 PA+++ สองสูตรเอกสิทธิ์เพื่อผิวเมืองร้อน",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
