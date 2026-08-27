@@ -28,6 +28,33 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuiz }) => {
     { name: 'คำถามที่พบบ่อย', href: '#faq-section' },
   ];
 
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    if (href.startsWith('#')) {
+      e.preventDefault();
+      setMobileMenuOpen(false);
+
+      const targetId = href.replace('#', '');
+      const element = document.getElementById(targetId);
+      if (element) {
+        // Small timeout allows mobile menu collapse animation without disrupting scroll offset calculation
+        setTimeout(() => {
+          const headerOffset = 75;
+          const elementPosition = element.getBoundingClientRect().top;
+          const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+          window.scrollTo({
+            top: offsetPosition,
+            behavior: 'smooth'
+          });
+
+          if (window.history.pushState) {
+            window.history.pushState(null, '', href);
+          }
+        }, 50);
+      }
+    }
+  };
+
   return (
     <header
       id="main-navbar"
@@ -39,7 +66,18 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuiz }) => {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
         {/* Brand Logo - Sleek Interface style */}
-        <a href="#" className="flex items-center gap-3 group">
+        <a
+          href="#"
+          onClick={(e) => {
+            e.preventDefault();
+            setMobileMenuOpen(false);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (window.history.pushState) {
+              window.history.pushState(null, '', window.location.pathname);
+            }
+          }}
+          className="flex items-center gap-3 group cursor-pointer"
+        >
           <div className="text-2xl sm:text-3xl font-black tracking-tighter text-[#111827] font-['Plus_Jakarta_Sans',sans-serif]">
             VAYRA<span className="text-orange-500">.</span>
           </div>
@@ -54,7 +92,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuiz }) => {
             <a
               key={link.href}
               href={link.href}
-              className="hover:text-orange-500 transition-colors py-1 relative"
+              onClick={(e) => handleNavClick(e, link.href)}
+              className="hover:text-orange-500 transition-colors py-1 relative cursor-pointer"
             >
               {link.name}
             </a>
@@ -144,13 +183,13 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuiz }) => {
             exit={{ opacity: 0, height: 0 }}
             className="lg:hidden bg-white border-b border-gray-100 px-4 pt-3 pb-6 shadow-xl"
           >
-            <div className="flex flex-col space-y-3">
+            <div className="flex flex-col space-y-1 py-1">
               {navLinks.map((link) => (
                 <a
                   key={link.href}
                   href={link.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="px-3 py-2 rounded-lg text-gray-700 font-medium hover:bg-gray-50 transition-colors"
+                  onClick={(e) => handleNavClick(e, link.href)}
+                  className="px-3 py-2.5 rounded-xl text-gray-800 font-semibold text-base hover:bg-gray-100/80 active:bg-orange-50 active:text-orange-600 transition-colors cursor-pointer"
                 >
                   {link.name}
                 </a>
